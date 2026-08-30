@@ -16,7 +16,11 @@ export default function SongCard({ song, songs = [] }) {
   }
 
   return (
-    <div className="music-card fade-in" onClick={handlePlay} role="button">
+    <div
+      className={`music-card fade-in ${isActive ? 'playing' : ''}`}
+      onClick={handlePlay}
+      role="button"
+    >
       <div className="music-card-cover-wrap">
         <img
           src={song.cover_url || FALLBACK_COVER}

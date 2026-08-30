@@ -5,12 +5,21 @@ import { getUserPlaylists, createPlaylist } from '../../services/playlistService
 import { toast } from 'react-toastify'
 
 // Left-hand navigation: primary links + the user's playlist library,
-// mirroring Spotify's classic two-panel sidebar.
+// mirroring Spotify's classic two-panel sidebar with collapsible support.
 export default function Sidebar() {
   const { user, isAdmin } = useAuth()
   const navigate = useNavigate()
   const [playlists, setPlaylists] = useState([])
   const [loading, setLoading] = useState(false)
+  const [collapsed, setCollapsed] = useState(window.innerWidth < 768)
+
+  const handleToggleCollapse = () => setCollapsed((prev) => !prev)
+
+  useEffect(() => {
+    const handleResize = () => setCollapsed(window.innerWidth < 768)
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [])
 
   useEffect(() => {
     if (!user) {
@@ -44,9 +53,9 @@ export default function Sidebar() {
   }
 
   return (
-    <aside className="sidebar">
+    <aside className={`sidebar ${collapsed ? 'collapsed' : ''}`}>
       <nav className="sidebar-section">
-        <div className="sidebar-brand">
+        <div className="sidebar-brand" onClick={handleToggleCollapse} title="Collapse sidebar">
           <i className="bi bi-soundwave"></i>
           <span>Spotibai</span>
         </div>

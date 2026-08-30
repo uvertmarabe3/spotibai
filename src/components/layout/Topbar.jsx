@@ -30,6 +30,16 @@ export default function Topbar() {
         <button className="btn btn-dark rounded-circle d-none d-md-inline-flex" style={{ width: 32, height: 32 }} onClick={() => navigate(1)} aria-label="Go forward">
           <i className="bi bi-chevron-right"></i>
         </button>
+        {/* Mobile menu toggle button */}
+        {window.innerWidth < 768 && (
+          <button
+            className="btn btn-dark rounded-circle p-2"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-label="Open menu"
+          >
+            <i className="bi bi-list"></i>
+          </button>
+        )}
       </div>
 
       <form className="topbar-search" onSubmit={handleSearchSubmit} role="search">
@@ -67,7 +77,7 @@ export default function Topbar() {
         {menuOpen && user && (
           <div
             className="position-absolute end-0 mt-2 py-2 rounded-3 shadow"
-            style={{ background: '#282828', minWidth: 200, zIndex: 30 }}
+            style={{ background: '#282828', minWidth: 200, zIndex: 30, maxHeight: 'calc(100vh - 100px)', overflowY: 'auto' }}
           >
             <div className="px-3 py-1 text-muted-2 small text-truncate">{user.email}</div>
             {isAdmin && (
